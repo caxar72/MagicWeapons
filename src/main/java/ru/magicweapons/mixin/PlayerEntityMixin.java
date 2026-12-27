@@ -11,12 +11,14 @@ import ru.magicweapons.MagicWeapons;
 
 @Mixin(PlayerEntity.class)
 public abstract class PlayerEntityMixin {
+    /** Prevents normal melee attacks whenever the Potion Blaster is in either hand. */
     @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
     private void magicweapons$disableMeleeWhileBlasterHeld(Entity target, CallbackInfo ci) {
         PlayerEntity player = (PlayerEntity) (Object) this;
-        ItemStack main = player.getMainHandStack();
-        ItemStack off = player.getOffHandStack();
-        if (main.isOf(MagicWeapons.POTION_BLASTER) || off.isOf(MagicWeapons.POTION_BLASTER)) {
+        ItemStack mainHand = player.getMainHandStack();
+        ItemStack offHand = player.getOffHandStack();
+        if (mainHand.isOf(MagicWeapons.POTION_BLASTER)
+                || offHand.isOf(MagicWeapons.POTION_BLASTER)) {
             ci.cancel();
         }
     }
