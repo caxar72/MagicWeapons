@@ -8,7 +8,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
-import net.minecraft.text.Text;
 
 public final class PotionBlasterScreenHandler extends ScreenHandler {
     private final Inventory inventory;
@@ -60,7 +59,7 @@ public final class PotionBlasterScreenHandler extends ScreenHandler {
     @Override
     public void onClosed(PlayerEntity player) {
         super.onClosed(player);
-        if (!player.getWorld().isClient) {
+        if (!player.getEntityWorld().isClient()) {
             for (int i = 0; i < inventory.size(); i++) {
                 ItemStack stack = inventory.removeStack(i);
                 if (!stack.isEmpty() && !player.getInventory().insertStack(stack)) player.dropItem(stack, false);
