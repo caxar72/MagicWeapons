@@ -1,5 +1,6 @@
 {
   "item.magicweapons.potion_blaster": "Зельемёт",
   "screen.magicweapons.potion_blaster": "Зарядка Зельемёта",
-  "message.magicweapons.need_ammo": "Нужны зелье и редстоун для выстрела!"
+  "message.magicweapons.need_ammo": "Нужны зелье и редстоун для выстрела!",
+  "message.magicweapons.not_loaded": "Зельемёт не заряжен! ПКМ — зарядить зельем и редстоуном."
 }

@@ -29,7 +29,7 @@ public final class PotionBlasterScreen extends HandledScreen<PotionBlasterScreen
         context.drawText(textRenderer, "ЗАРЯДКА ЗЕЛЬЕМЁТА", x + 8, y + 8, 0xFFFFD86B, false);
         context.drawText(textRenderer, "Зелье", x + 48, y + 25, 0xFFFFFFFF, false);
         context.drawText(textRenderer, "Редстоун", x + 91, y + 25, 0xFFFF7777, false);
-        context.drawText(textRenderer, "Вставь зелье и редстоун", x + 8, y + 62, 0xFFE6E0FF, false);
+        context.drawText(textRenderer, "Вставь зелье + редстоун, закрой меню", x + 8, y + 62, 0xFFE6E0FF, false);
         context.drawText(textRenderer, "Shift + ПКМ — выстрел", x + 8, y + 151, 0xFFFFD86B, false);
     }
 
