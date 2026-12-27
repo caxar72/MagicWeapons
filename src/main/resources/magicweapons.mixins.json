@@ -5,6 +5,9 @@
   "client": [
     "GameRendererMixin"
   ],
+  "mixins": [
+    "PlayerEntityMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

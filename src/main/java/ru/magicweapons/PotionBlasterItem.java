@@ -2,7 +2,6 @@ package ru.magicweapons;
 
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.thrown.SplashPotionEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -20,8 +19,8 @@ public final class PotionBlasterItem extends Item {
     @Override
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack weapon = user.getStackInHand(hand);
-        if (user.isSneaking()) {
-            // Vanilla first-person arm swing gives the blaster a visible recoil on fire.
+        if (!user.isSneaking()) {
+            // Normal right-click fires; sneak + right-click opens the loading panel.
             user.swingHand(hand);
             if (world.isClient()) return ActionResult.SUCCESS;
             var contents = weapon.get(DataComponentTypes.POTION_CONTENTS);
@@ -33,8 +32,9 @@ public final class PotionBlasterItem extends Item {
             // to the projectile and never decrement or remove its stored potion data.
             ItemStack projectileStack = Items.SPLASH_POTION.getDefaultStack();
             projectileStack.set(DataComponentTypes.POTION_CONTENTS, contents);
-            SplashPotionEntity projectile = new SplashPotionEntity(world, user, projectileStack);
-            projectile.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.55F, 1.0F);
+            PotionBoltEntity projectile = new PotionBoltEntity(world, user, projectileStack);
+            projectile.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.9F, 0.0F);
+            projectile.setNoGravity(true);
             world.spawnEntity(projectile);
             // One stored potion charge is consumed by exactly one successful shot.
             weapon.remove(DataComponentTypes.POTION_CONTENTS);
@@ -45,8 +45,7 @@ public final class PotionBlasterItem extends Item {
             return ActionResult.SUCCESS;
         }
 
-        // Pull the weapon toward the player with the standard hand-use animation
-        // before the charging panel opens on the server.
+        // Sneak + right-click opens the loading panel.
         user.swingHand(hand);
         if (world.isClient()) return ActionResult.SUCCESS;
         user.openHandledScreen(new SimpleNamedScreenHandlerFactory(

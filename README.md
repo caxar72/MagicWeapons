@@ -19,3 +19,9 @@ Build in GitHub Actions with `gradle build --no-daemon` (Java 21).
 - Hold the blaster and press **Z** to toggle the spyglass-style scope. Use **[** and **]** to adjust zoom from 2x to 8x. These keys can be rebound in Options > Controls.
 - Sneak + right-click fires. Right-click opens the charging screen.
 \n\n## Weapon presentation update\n- Added vanilla arm swing on equip/use and firing for visible pull/recoil.\n- Added eased FOV push-in while the blaster charging screen is open, easing back when closed.\n- Refined held-item transforms and 3D cuboid silhouette.\n
+
+## Управление Зельемётом
+- ПКМ — выстрелить заряженным зельем.
+- Shift + ПКМ — открыть меню зарядки.
+- Пока Зельемёт находится в любой руке, обычная атака по существам отключена.
+- Снаряд летит прямо как магический болт, оставляет фиолетовый след и применяет эффект зелья при прямом попадании; взрывающегося облака как у обычного взрывного зелья нет.

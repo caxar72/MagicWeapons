@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 import ru.magicweapons.MagicWeapons;
@@ -23,6 +25,7 @@ public final class MagicWeaponsClient implements ClientModInitializer {
 
     @Override public void onInitializeClient() {
         net.minecraft.client.gui.screen.ingame.HandledScreens.register(MagicWeapons.POTION_BLASTER_SCREEN, PotionBlasterScreen::new);
+        EntityRendererRegistry.register(MagicWeapons.POTION_BOLT, FlyingItemEntityRenderer::new);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             BlasterPresentation.tick(client);
             while (SCOPE.wasPressed()) {
