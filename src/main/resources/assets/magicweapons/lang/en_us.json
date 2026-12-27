@@ -1,6 +1,5 @@
 {
   "item.magicweapons.potion_blaster": "Potion Blaster",
-  "screen.magicweapons.potion_blaster": "Potion Blaster Loading",
-  "message.magicweapons.need_ammo": "You need a potion and redstone to fire!",
-  "message.magicweapons.not_loaded": "The Potion Blaster is not loaded! Right-click to load a potion and redstone."
+  "screen.magicweapons.potion_blaster": "Potion Blaster — Loading",
+  "message.magicweapons.not_loaded": "The Potion Blaster is not loaded! Open its menu and insert a potion with redstone."
 }

@@ -3,15 +3,10 @@
 Fabric mod for Minecraft 1.21.11 (Java 21).
 
 ## Potion Blaster
-- Crafting: ` B ` / `RNR` / `S S` (B = glass bottle, R = redstone, N = nether star, S = blaze rod).
-- Right-click: opens the loading menu. Put a potion in the left slot and redstone in the right slot.
-- Shift + right-click: fires a splash potion using a potion and redstone from your inventory.
+- Crafting: `RBR` / ` N ` / `S S` (B = glass bottle, R = redstone, N = nether star, S = blaze rod).
+- Right-click: opens the purple loading screen. Put one potion in the left slot and one redstone in the right slot, then close the menu to load the weapon.
+- The loaded potion effect is stored on the weapon item itself. It remains loaded when the menu is closed, the item is moved, or the game is saved.
+- Shift + right-click: fires the stored potion charge and consumes that charge. Potions elsewhere in the inventory are never used as ammunition.
+- Includes a custom pixel-art icon and a cuboid item model with first-person display transforms.
 
-Build with `gradle build` (Gradle 8.14+ / compatible current Gradle).
-
-
-## Управление зельемётом
-- ПКМ — открыть меню зарядки.
-- Положи в меню одно зелье и один редстоун.
-- Закрой меню: зелье и редстоун будут использованы, а эффект зелья сохранится в самом зельемёте.
-- Shift + ПКМ — выстрелить заряженным зельемётом. Выстрел расходует заряд. Зелья, лежащие просто в инвентаре, не используются.
+Build in GitHub Actions with `gradle build --no-daemon` (Java 21).

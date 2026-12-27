@@ -15,38 +15,31 @@ import net.minecraft.util.Hand;
 import net.minecraft.world.World;
 
 public final class PotionBlasterItem extends Item {
-    public PotionBlasterItem(Settings settings) {
-        super(settings);
-    }
+    public PotionBlasterItem(Settings settings) { super(settings); }
 
     @Override
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack weapon = user.getStackInHand(hand);
-        if (world.isClient()) return ActionResult.SUCCESS;
-
-        // Shift + right click fires ONLY a potion already loaded into this weapon.
         if (user.isSneaking()) {
-            if (!weapon.contains(DataComponentTypes.POTION_CONTENTS)) {
+            if (world.isClient()) return ActionResult.SUCCESS;
+            var contents = weapon.get(DataComponentTypes.POTION_CONTENTS);
+            if (contents == null) {
                 user.sendMessage(Text.translatable("message.magicweapons.not_loaded"), true);
                 return ActionResult.FAIL;
             }
-
             ItemStack projectileStack = Items.SPLASH_POTION.getDefaultStack();
-            projectileStack.set(DataComponentTypes.POTION_CONTENTS,
-                    weapon.get(DataComponentTypes.POTION_CONTENTS));
-
+            projectileStack.set(DataComponentTypes.POTION_CONTENTS, contents);
             SplashPotionEntity projectile = new SplashPotionEntity(world, user, projectileStack);
-            projectile.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.45F, 1.0F);
+            projectile.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.55F, 1.0F);
             world.spawnEntity(projectile);
             world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ENTITY_WITCH_THROW,
-                    SoundCategory.PLAYERS, 1.0F, 0.85F + world.getRandom().nextFloat() * 0.2F);
-
-            // A loaded potion is a single-use charge. Inventory potions are never used as ammunition.
+                    SoundCategory.PLAYERS, 1.0F, 0.9F + world.getRandom().nextFloat() * 0.2F);
             weapon.remove(DataComponentTypes.POTION_CONTENTS);
             user.getItemCooldownManager().set(weapon, 12);
             return ActionResult.SUCCESS;
         }
 
+        if (world.isClient()) return ActionResult.SUCCESS;
         user.openHandledScreen(new SimpleNamedScreenHandlerFactory(
                 (syncId, inventory, player) -> new PotionBlasterScreenHandler(syncId, inventory, weapon),
                 Text.translatable("screen.magicweapons.potion_blaster")));
