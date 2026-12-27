@@ -18,3 +18,4 @@ Build in GitHub Actions with `gradle build --no-daemon` (Java 21).
 - The loaded effect is retained after firing, so the first loaded potion can be fired repeatedly.
 - Hold the blaster and press **Z** to toggle the spyglass-style scope. Use **[** and **]** to adjust zoom from 2x to 8x. These keys can be rebound in Options > Controls.
 - Sneak + right-click fires. Right-click opens the charging screen.
+\n\n## Weapon presentation update\n- Added vanilla arm swing on equip/use and firing for visible pull/recoil.\n- Added eased FOV push-in while the blaster charging screen is open, easing back when closed.\n- Refined held-item transforms and 3D cuboid silhouette.\n

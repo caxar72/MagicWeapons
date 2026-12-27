@@ -21,6 +21,8 @@ public final class PotionBlasterItem extends Item {
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack weapon = user.getStackInHand(hand);
         if (user.isSneaking()) {
+            // Vanilla first-person arm swing gives the blaster a visible recoil on fire.
+            user.swingHand(hand);
             if (world.isClient()) return ActionResult.SUCCESS;
             var contents = weapon.get(DataComponentTypes.POTION_CONTENTS);
             if (contents == null) {
@@ -43,6 +45,9 @@ public final class PotionBlasterItem extends Item {
             return ActionResult.SUCCESS;
         }
 
+        // Pull the weapon toward the player with the standard hand-use animation
+        // before the charging panel opens on the server.
+        user.swingHand(hand);
         if (world.isClient()) return ActionResult.SUCCESS;
         user.openHandledScreen(new SimpleNamedScreenHandlerFactory(
                 (syncId, inventory, player) -> new PotionBlasterScreenHandler(syncId, inventory, weapon),

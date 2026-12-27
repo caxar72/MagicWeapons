@@ -24,6 +24,7 @@ public final class MagicWeaponsClient implements ClientModInitializer {
     @Override public void onInitializeClient() {
         net.minecraft.client.gui.screen.ingame.HandledScreens.register(MagicWeapons.POTION_BLASTER_SCREEN, PotionBlasterScreen::new);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            BlasterPresentation.tick(client);
             while (SCOPE.wasPressed()) {
                 if (client.player != null) BlasterScope.toggle();
             }
