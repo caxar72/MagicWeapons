@@ -1,16 +1,17 @@
 package ru.magicweapons;
 
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.projectile.thrown.ThrownItemEntity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.projectile.thrown.ThrownItemEntity;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.PotionContentsComponent;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.particle.ParticleTypes;
+import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.world.World;
 
 /** A fast, straight-flying potion bottle. Unlike a splash potion it does not burst on impact. */
@@ -19,7 +20,7 @@ public final class PotionBoltEntity extends ThrownItemEntity {
         super(type, world);
     }
 
-    public PotionBoltEntity(World world, net.minecraft.entity.LivingEntity owner, ItemStack potion) {
+    public PotionBoltEntity(World world, LivingEntity owner, ItemStack potion) {
         super(MagicWeapons.POTION_BOLT, owner, world, potion);
     }
 
@@ -41,12 +42,26 @@ public final class PotionBoltEntity extends ThrownItemEntity {
     @Override
     public void tick() {
         super.tick();
-        if (getEntityWorld().isClient()) {
-            getEntityWorld().addParticle(ParticleTypes.WITCH, getX(), getY(), getZ(),
-                    (random.nextDouble() - 0.5) * 0.025,
-                    (random.nextDouble() - 0.5) * 0.025,
-                    (random.nextDouble() - 0.5) * 0.025);
-            if (age % 2 == 0) getEntityWorld().addParticle(ParticleTypes.END_ROD, getX(), getY(), getZ(), 0, 0, 0);
+
+        // Spawn particles on the server so nearby clients receive them.
+        if (getEntityWorld() instanceof ServerWorld serverWorld) {
+            serverWorld.spawnParticles(
+                    ParticleTypes.WITCH,
+                    getX(), getY(), getZ(),
+                    2,
+                    0.0125, 0.0125, 0.0125,
+                    0.01
+            );
+
+            if (age % 2 == 0) {
+                serverWorld.spawnParticles(
+                        ParticleTypes.END_ROD,
+                        getX(), getY(), getZ(),
+                        1,
+                        0.01, 0.01, 0.01,
+                        0.005
+                );
+            }
         }
     }
 }
