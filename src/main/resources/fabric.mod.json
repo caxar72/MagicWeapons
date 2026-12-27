@@ -1,25 +1,18 @@
+
 {
   "schemaVersion": 1,
-  "id": "magicweapons",
+  "id": "harpoon",
   "version": "${version}",
-  "name": "Magic Weapons",
-  "description": "A magical weapons mod. The first weapon is the Potion Blaster.",
-  "authors": [
-    "MagicWeapons Team"
-  ],
+  "name": "Harpoon",
+  "description": "Harpoon mod",
+  "authors": ["Harpoon Team"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "ru.magicweapons.MagicWeapons"
-    ],
-    "client": [
-      "ru.magicweapons.client.MagicWeaponsClient"
+      "ru.harpoon.HarpoonMod"
     ]
   },
-  "mixins": [
-    "magicweapons.mixins.json"
-  ],
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.11",
@@ -27,3 +20,4 @@
     "fabric-api": "*"
   }
 }
+
