@@ -28,7 +28,7 @@ public final class PotionBoltEntity extends ThrownItemEntity {
         super.onEntityHit(hit);
         Entity target = hit.getEntity();
         PotionContentsComponent contents = getStack().get(DataComponentTypes.POTION_CONTENTS);
-        if (!getWorld().isClient() && target instanceof LivingEntity living && contents != null) {
+        if (!getEntityWorld().isClient() && target instanceof LivingEntity living && contents != null) {
             contents.apply(living, 1.0F);
         }
     }
@@ -41,12 +41,12 @@ public final class PotionBoltEntity extends ThrownItemEntity {
     @Override
     public void tick() {
         super.tick();
-        if (getWorld().isClient()) {
-            getWorld().addParticle(ParticleTypes.WITCH, getX(), getY(), getZ(),
+        if (getEntityWorld().isClient()) {
+            getEntityWorld().addParticle(ParticleTypes.WITCH, getX(), getY(), getZ(),
                     (random.nextDouble() - 0.5) * 0.025,
                     (random.nextDouble() - 0.5) * 0.025,
                     (random.nextDouble() - 0.5) * 0.025);
-            if (age % 2 == 0) getWorld().addParticle(ParticleTypes.END_ROD, getX(), getY(), getZ(), 0, 0, 0);
+            if (age % 2 == 0) getEntityWorld().addParticle(ParticleTypes.END_ROD, getX(), getY(), getZ(), 0, 0, 0);
         }
     }
 }
