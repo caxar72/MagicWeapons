@@ -1,5 +1,9 @@
 {
   "item.magicweapons.potion_blaster": "Potion Blaster",
   "screen.magicweapons.potion_blaster": "Potion Blaster — Loading",
-  "message.magicweapons.not_loaded": "The Potion Blaster is not loaded! Open its menu and insert a potion with redstone."
+  "message.magicweapons.not_loaded": "The Potion Blaster is not loaded! Open its menu and insert a potion with redstone.",
+  "key.category.magicweapons.controls": "MagicWeapons Controls",
+  "key.magicweapons.scope": "Toggle Potion Blaster scope",
+  "key.magicweapons.zoom_in": "Zoom in Potion Blaster scope",
+  "key.magicweapons.zoom_out": "Zoom out Potion Blaster scope"
 }

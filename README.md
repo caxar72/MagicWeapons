@@ -10,3 +10,11 @@ Fabric mod for Minecraft 1.21.11 (Java 21).
 - Includes a custom pixel-art icon and a cuboid item model with first-person display transforms.
 
 Build in GitHub Actions with `gradle build --no-daemon` (Java 21).
+
+## Potion Blaster update
+
+- The first successful loading consumes one potion and one redstone.
+- The potion effect is saved on the weapon as item component data. Reopening the charging screen shows a locked preview of the saved potion and redstone; these are display copies, not duplicate inventory items.
+- The loaded effect is retained after firing, so the first loaded potion can be fired repeatedly.
+- Hold the blaster and press **Z** to toggle the spyglass-style scope. Use **[** and **]** to adjust zoom from 2x to 8x. These keys can be rebound in Options > Controls.
+- Sneak + right-click fires. Right-click opens the charging screen.

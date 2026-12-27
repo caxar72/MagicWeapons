@@ -27,14 +27,18 @@ public final class PotionBlasterItem extends Item {
                 user.sendMessage(Text.translatable("message.magicweapons.not_loaded"), true);
                 return ActionResult.FAIL;
             }
+            // Build the projectile from a separate stack. Never pass the weapon stack
+            // to the projectile and never decrement or remove its stored potion data.
             ItemStack projectileStack = Items.SPLASH_POTION.getDefaultStack();
             projectileStack.set(DataComponentTypes.POTION_CONTENTS, contents);
             SplashPotionEntity projectile = new SplashPotionEntity(world, user, projectileStack);
             projectile.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.55F, 1.0F);
             world.spawnEntity(projectile);
+            // One stored potion charge is consumed by exactly one successful shot.
+            weapon.remove(DataComponentTypes.POTION_CONTENTS);
             world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ENTITY_WITCH_THROW,
                     SoundCategory.PLAYERS, 1.0F, 0.9F + world.getRandom().nextFloat() * 0.2F);
-            weapon.remove(DataComponentTypes.POTION_CONTENTS);
+            // Keep the loaded potion inside the blaster: the first charge is reusable.
             user.getItemCooldownManager().set(weapon, 12);
             return ActionResult.SUCCESS;
         }

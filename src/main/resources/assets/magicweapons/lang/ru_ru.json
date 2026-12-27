@@ -1,5 +1,9 @@
 {
   "item.magicweapons.potion_blaster": "Зельемёт",
   "screen.magicweapons.potion_blaster": "Зельемёт — зарядка",
-  "message.magicweapons.not_loaded": "§cЗельемёт не заряжен! Открой меню и вставь зелье с редстоуном."
+  "message.magicweapons.not_loaded": "§cЗельемёт не заряжен! Открой меню и вставь зелье с редстоуном.",
+  "key.category.magicweapons.controls": "Управление MagicWeapons",
+  "key.magicweapons.scope": "Включить/выключить прицел Зельемёта",
+  "key.magicweapons.zoom_in": "Приблизить прицел Зельемёта",
+  "key.magicweapons.zoom_out": "Отдалить прицел Зельемёта"
 }

@@ -13,6 +13,7 @@ import net.minecraft.screen.slot.Slot;
 public final class PotionBlasterScreenHandler extends ScreenHandler {
     private final Inventory inventory;
     private final ItemStack weaponStack;
+    private final boolean preloaded;
 
     public PotionBlasterScreenHandler(int syncId, PlayerInventory playerInventory) {
         this(syncId, playerInventory, findWeapon(playerInventory), new SimpleInventory(2));
@@ -27,6 +28,14 @@ public final class PotionBlasterScreenHandler extends ScreenHandler {
         this.inventory = inventory;
         this.weaponStack = weaponStack;
         checkSize(inventory, 2);
+        boolean wasLoaded = weaponStack != null && weaponStack.contains(DataComponentTypes.POTION_CONTENTS);
+        this.preloaded = wasLoaded;
+        if (wasLoaded) {
+            ItemStack savedPotion = Items.SPLASH_POTION.getDefaultStack();
+            savedPotion.set(DataComponentTypes.POTION_CONTENTS, weaponStack.get(DataComponentTypes.POTION_CONTENTS));
+            inventory.setStack(0, savedPotion);
+            inventory.setStack(1, new ItemStack(Items.REDSTONE));
+        }
         inventory.onOpen(playerInventory.player);
 
         addSlot(new Slot(inventory, 0, 52, 76) {
@@ -34,10 +43,12 @@ public final class PotionBlasterScreenHandler extends ScreenHandler {
                 return stack.isOf(Items.POTION) || stack.isOf(Items.SPLASH_POTION) || stack.isOf(Items.LINGERING_POTION);
             }
             @Override public int getMaxItemCount() { return 1; }
+            @Override public boolean canTakeItems(PlayerEntity player) { return !wasLoaded; }
         });
         addSlot(new Slot(inventory, 1, 112, 76) {
             @Override public boolean canInsert(ItemStack stack) { return stack.isOf(Items.REDSTONE); }
             @Override public int getMaxItemCount() { return 1; }
+            @Override public boolean canTakeItems(PlayerEntity player) { return !wasLoaded; }
         });
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) addSlot(new Slot(playerInventory, col + row * 9 + 9, 26 + col * 18, 145 + row * 18));
@@ -61,6 +72,7 @@ public final class PotionBlasterScreenHandler extends ScreenHandler {
     public ItemStack quickMove(PlayerEntity player, int index) {
         ItemStack empty = ItemStack.EMPTY;
         if (index < 0 || index >= slots.size()) return empty;
+        if (preloaded && index < 2) return empty;
         Slot slot = slots.get(index);
         if (!slot.hasStack()) return empty;
         ItemStack original = slot.getStack();
@@ -81,7 +93,12 @@ public final class PotionBlasterScreenHandler extends ScreenHandler {
         if (!player.getEntityWorld().isClient()) {
             ItemStack potion = inventory.getStack(0);
             ItemStack redstone = inventory.getStack(1);
-            if (!potion.isEmpty() && !redstone.isEmpty() && weaponStack != null && weaponStack.isOf(MagicWeapons.POTION_BLASTER)) {
+            // The first successful load consumes one potion and one redstone.
+            // Once loaded, both are represented by persistent weapon data and are shown
+            // in the GUI every time it is reopened. Firing does not erase the stored charge.
+            if (weaponStack != null && weaponStack.isOf(MagicWeapons.POTION_BLASTER)
+                    && !weaponStack.contains(DataComponentTypes.POTION_CONTENTS)
+                    && !potion.isEmpty() && !redstone.isEmpty()) {
                 var contents = potion.get(DataComponentTypes.POTION_CONTENTS);
                 if (contents != null) {
                     weaponStack.set(DataComponentTypes.POTION_CONTENTS, contents);
@@ -89,9 +106,13 @@ public final class PotionBlasterScreenHandler extends ScreenHandler {
                     redstone.decrement(1);
                 }
             }
-            for (int i = 0; i < inventory.size(); i++) {
-                ItemStack stack = inventory.removeStack(i);
-                if (!stack.isEmpty() && !player.getInventory().insertStack(stack)) player.dropItem(stack, false);
+            if (!preloaded) {
+                for (int i = 0; i < inventory.size(); i++) {
+                    ItemStack stack = inventory.removeStack(i);
+                    if (!stack.isEmpty() && !player.getInventory().insertStack(stack)) player.dropItem(stack, false);
+                }
+            } else {
+                inventory.clear(); // These are display copies; the real charge stays on the weapon.
             }
         }
         inventory.onClose(player);

@@ -53,7 +53,8 @@ public final class PotionBlasterScreen extends HandledScreen<PotionBlasterScreen
             for (int col = 0; col < 9; col++) slotFrame(context, x + 26 + col * 18, y + 145 + row * 18);
         }
         for (int col = 0; col < 9; col++) slotFrame(context, x + 26 + col * 18, y + 203);
-        context.drawText(textRenderer, "ПКМ — открыть  |  SHIFT + ПКМ — выстрел", x + 13, y + 229, 0xFFD8C9F0, false);
+        context.drawText(textRenderer, "SHIFT + ПКМ — выстрел", x + 13, y + 222, 0xFFD8C9F0, false);
+        context.drawText(textRenderer, "Z — прицел  |  [ ] — масштаб", x + 13, y + 232, 0xFFB88BFF, false);
     }
 
     private void slotFrame(DrawContext context, int x, int y) {
