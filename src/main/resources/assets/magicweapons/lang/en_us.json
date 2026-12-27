@@ -1,3 +1,5 @@
 {
-  "item.magicweapons.potion_blaster": "Potion Blaster"
+  "item.magicweapons.potion_blaster": "Potion Blaster",
+  "screen.magicweapons.potion_blaster": "Potion Blaster Loading",
+  "message.magicweapons.need_ammo": "You need a potion and redstone to fire!"
 }

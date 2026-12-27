@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RBR",
+    " N ",
+    "S S"
+  ],
+  "key": {
+    "B": "minecraft:glass_bottle",
+    "R": "minecraft:redstone",
+    "N": "minecraft:nether_star",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "magicweapons:potion_blaster",
+    "count": 1
+  }
+}

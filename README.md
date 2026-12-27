@@ -1,15 +1,10 @@
-# Magic Weapons
+# MagicWeapons
 
-Новый Fabric-мод для Minecraft 1.21.11.
+Fabric mod for Minecraft 1.21.11 (Java 21).
 
-## Первый предмет
-- Зельемёт (`magicweapons:potion_blaster`)
-- Собственная пиксельная текстура и модель предмета
-- Рецепт: бутылочка сверху, два редстоуна по бокам, звезда Незера в центре и два огненных стержня снизу по краям.
+## Potion Blaster
+- Crafting: ` B ` / `RNR` / `S S` (B = glass bottle, R = redstone, N = nether star, S = blaze rod).
+- Right-click: opens the loading menu. Put a potion in the left slot and redstone in the right slot.
+- Shift + right-click: fires a splash potion using a potion and redstone from your inventory.
 
-## Сборка
-Требуется Java 21 и Gradle. Открой проект в IntelliJ IDEA или запусти `gradle build`.
-Готовый JAR появится в `build/libs`.
-
-## Следующий этап
-Добавить ПКМ-меню, слот для зелья и редстоуна, сохранение содержимого и стрельбу с эффектом вставленного зелья.
+Build with `gradle build` (Gradle 8.14+ / compatible current Gradle).
